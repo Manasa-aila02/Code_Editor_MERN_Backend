@@ -7,8 +7,20 @@ const verifyToken = require("./middleware/auth");
 const app = express();
 connectDB();
 
-app.use(cors());
-app.use(express.json({ extended: false, limit: "50mb" }));
+const allowedOrigins = [
+  'http://localhost:3000',       
+  process.env.FRONTEND_URL     
+];
+
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true,             
+}));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// app.use(cors());
+// app.use(express.json({ extended: false, limit: "50mb" }));
 
 app.use("/api/userRoutes", require("./routes/UserRoutes"));
 app.use("/api/folders", verifyToken, require("./routes/folderRoutes"));
