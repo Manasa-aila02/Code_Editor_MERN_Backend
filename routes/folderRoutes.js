@@ -4,7 +4,7 @@ const {
   getFolders,
   editFolderTitle,
   deleteFolder,
-} = require("../controllers/folderController");
+} = require("../Controllers/folderController");
 
 const router = express.Router();
 
